@@ -134,12 +134,5 @@ The code counts 3 characters as one token. A nearly full prompt measured 3,273 r
 - One question is answered at a time.
 - There is no login, so the API must stay on a trusted network.
 
-## With another day
-
-- Score this model and Qwen3-4B on 30 to 50 questions.
-- Read SOP limits from a structured file that operations staff can edit.
-- Learn each building's normal night flow, to handle the data centre properly.
-- Stream answers, so operators see text sooner.
-
 <!-- ## Use of AI assistants
 
