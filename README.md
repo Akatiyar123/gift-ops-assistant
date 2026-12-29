@@ -109,6 +109,8 @@ operator -> FastAPI -> agent loop <-> Ollama (Qwen3.5 2B)
 
 Qwen3.5 2B, 4-bit (1.9B parameters, 1.9 GB download, about 2 GB in memory). It supports tool calls and is well under the 4B limit. The 4B version works out at roughly 4.6B parameters, so it may break that limit.
 
+On an Apple M4 using only the CPU, the 10 sample queries took 1.7 to 9.3 seconds each, and the facts in all 10 answers were correct. The planned comparison with Qwen3-4B was not completed.
+
 ## Context strategy
 
 Each model call fits in 4,096 tokens:
@@ -131,5 +133,14 @@ The code counts 3 characters as one token. A nearly full prompt measured 3,273 r
 - One question is answered at a time.
 - There is no login, so the API must stay on a trusted network.
 
-<!-- ## Use of AI assistants
+## With another day
+
+- Score this model and a 4B model on 30 to 50 questions.
+- Read SOP limits from a structured file that operations staff can edit.
+- Learn each building's normal night-time water flow.
+- Stream answers, so operators see text sooner.
+
+## Use of AI assistants
+
+I used Claude Code to write most of the implementation, tests and documentation from my design proposal. I ran the app, tested it from a clean clone and reviewed how each part works.
 
