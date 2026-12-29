@@ -107,10 +107,6 @@ operator -> FastAPI -> agent loop <-> Ollama (Qwen3.5 2B)
 
 Qwen3.5 2B, 4-bit (1.9B parameters, 1.9 GB download, about 2 GB in memory). It supports tool calls and is well under the 4B limit. The 4B version works out at roughly 4.6B parameters, so it may break that limit.
 
-Measured on an Apple M4 with the GPU turned off, the 10 sample queries took 1.7 to 9.3 seconds each. All 10 answers matched values calculated from the data without a model. An older laptop will be slower.
-
-Qwen3-4B was planned as a comparison, but has not been run.
-
 ## Context strategy
 
 Each model call fits in 4,096 tokens:
@@ -128,7 +124,6 @@ The code counts 3 characters as one token. A nearly full prompt measured 3,273 r
 - The checks compare values, not meaning. A real number can still be described wrongly.
 - Numbers written as words, such as "four", are not checked.
 - The model does not always pick the same tool on different hardware. `query_readings` therefore also reports SOP breaches, so the evidence is there if the model picks it instead of `check_sop_rules`.
-- The data centre's water flow is above the night leak limit at every hour of the week, so SOP-W01 fires every night. The breach is reported with a note that it may be normal use.
 - SOP limits are written in code, so a changed SOP file also needs a code change.
 - Work-order requests are recognised by English patterns, so an unusual phrasing may be refused. The operator can rephrase.
 - One question is answered at a time.
