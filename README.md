@@ -8,6 +8,8 @@ A chat API for asking about four GIFT City buildings in plain English and raisin
 
 You need Docker with at least 6 GB of memory. Internet access is needed for the first start only.
 
+Make sure you are inside the folder "gift-ops-assistant"
+
 ```bash
 docker compose up --build
 ```
